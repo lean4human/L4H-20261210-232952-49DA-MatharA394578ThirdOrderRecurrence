@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At order zero there is just the node one. Its prescribed value and the degree bound force the interpolant to be the zero polynomial.",
+      "clause": "rational-interpolant",
+      "conclusion": "The branch gives value zero at index zero and value one at all remaining indices, which is precisely the prescribed value at each node.",
+      "definitions": "Adding one to each rationalized index from zero through the order gives all nodes from one through the order plus one.",
+      "dependencies": "The definition uses rational Lagrange interpolation in Mathlib on a nonempty finite set with an injective node map.",
+      "hypotheses": "The node map is injective on the finite range. A grid of this size gives a unique rational polynomial of degree at most the order by Lagrange interpolation.",
+      "nonvacuity": "The first node belongs to the grid at every order. From order one onward there are also nodes carrying the prescribed value one.",
+      "quantifiers": "The interpolant is specified for each nonnegative integer order. At each order its value conditions range over every indicated integer node.",
+      "scope_and_credit": "The sequence name and Mathematica program in Clark Kimberling's OEIS entry define this interpolant. Mathar's recurrence uses that sequence.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At index zero the multiplier and evaluation point are both one half. The zero interpolant gives the first printed sequence term, zero.",
+      "clause": "evaluation-and-scaling",
+      "conclusion": "The scaling agrees with the power of two in the OEIS sequence name and with its equivalent factor in the source program.",
+      "definitions": "The evaluation point is the index plus one half. The scale factor is the corresponding power of four divided by two.",
+      "dependencies": "The sequence uses rational field operations, a natural-number exponent and ordinary polynomial evaluation.",
+      "hypotheses": "The interpolant, evaluation point and result are rational. The fixed denominator two is nonzero at every index.",
+      "nonvacuity": "At index one the normalized midpoint evaluation of the interpolating line gives one, in agreement with the second printed sequence value.",
+      "quantifiers": "The normalized evaluation defines a sequence term at each natural index, including zero as in the original table.",
+      "scope_and_credit": "Clark Kimberling receives credit for the interpolation sequence. The normalization fixes the terms in Mathar's recurrence conjecture.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At index three the predecessors are two, one and zero. The guard excludes indices below three, where at least one predecessor lies outside the source sequence.",
+      "clause": "index-range",
+      "conclusion": "On the guarded domain the natural subtractions in Lean give exactly the predecessor indices in Mathar's comment.",
+      "definitions": "The recurrence uses the term at the current index and the terms at the three immediately preceding indices of the same sequence.",
+      "dependencies": "The index guard uses natural order and ensures exact predecessor calculations before the recurrence is evaluated over the rationals.",
+      "hypotheses": "The offset field and the source table start the sequence at zero. Three is the least index whose three predecessors are all nonnegative.",
+      "nonvacuity": "The guarded domain includes three and every larger natural index. At three the earliest predecessor has a nonzero coefficient.",
+      "quantifiers": "The recurrence is required at every natural index at least three. The sequence itself is defined from zero onward.",
+      "scope_and_credit": "The third predecessor comes from Mathar's comment. The inclusive lower bound follows from that predecessor and Kimberling's zero-based indexing.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At the first required index, the coefficients from the current term to the earliest predecessor are three, negative ten, zero and negative thirty-two.",
+      "clause": "recurrence-identity",
+      "conclusion": "The four rational products have the printed coefficients, signs and lag order. Their sum is required to equal zero.",
+      "definitions": "The current multiplier is the index. The lag-one multiplier is twice the difference between one and twice the index. The lag-two multiplier is sixteen times the difference between three and the index. The lag-three multiplier is thirty-two times the difference between twice the index and seven.",
+      "dependencies": "The equality uses the interpolation sequence defined in the target and rational arithmetic. Its only guard is the natural index bound.",
+      "hypotheses": "Each coefficient is computed after casting the index into the rational numbers. This preserves subtraction and the signs in the comment.",
+      "nonvacuity": "The coefficient of the current term is nonzero at every index in the guarded domain. The sequence in the equality is already fixed by interpolation.",
+      "quantifiers": "The target asserts the positive equality at each guarded natural index, with all four terms taken from the same interpolation sequence.",
+      "scope_and_credit": "Mathar signs the second OEIS comment, which supplies all four terms of the asserted equality. This concrete polynomial-coefficient recurrence entails D-finiteness.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "8bd3d406d5b472faf9fbef6434e67b6f81fa074b4e68f9d4cc2069d6d12e332e",
+  "repository": "lean4human/L4H-20261210-232952-49DA-MatharA394578ThirdOrderRecurrence",
+  "reviewer_operation": "site-review-YSQkt3sC9nIbcGwc8mK52gJSIzwpNKFrEts5JLxRKys",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "OEIS A394578 revision 36 gives the interpolation nodes and normalization in the sequence name and Mathematica program, the initial index in the offset field, and the full identity in Mathar's signed second comment. Three is the first index there with all four terms defined. The frozen manuscript gives these same definitions, the universal index bound and the printed equality. The Lean target realizes each obligation. The explicit polynomial-coefficient recurrence entails the ordinary generating series' D-finiteness. The first comment independently asks about the adjacent-ratio limit.",
+  "source_digest": "a07262d2a0aba09dd7e8227f9f23961311736604b0c65e5580d34b7c560073bd",
+  "target_id": "proposition"
+}
