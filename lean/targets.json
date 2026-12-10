@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-232952-49DA-MatharA394578ThirdOrderRecurrence",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For each integer $n\\ge 0$, let $p_n\\in\\mathbb{Q}[x]$ be the unique polynomial of degree at most $n$ with $p_n(1)=0$ and $p_n(k)=1$ for every integer $k$ with $2\\le k\\le n+1$. Define\n$$\na(n)=\\frac{4^n}{2}\\,p_n\\!\\left(n+\\frac12\\right).\n$$\nProve that for every integer $n\\ge 3$,\n$$\nn\\,a(n) + 2(-2n+1)\\,a(n-1) + 16(-n+3)\\,a(n-2) + 32(2n-7)\\,a(n-3) = 0.\n$$",
+          "title": "Mathar’s third-order recurrence conjecture for OEIS A394578",
+          "value": "The conjecture specifies a polynomial-coefficient recurrence for the moving-point interpolation sequence. This recurrence entails D-finiteness of its ordinary generating series."
+        },
+        "zh": {
+          "statement": "对每个整数 $n\\ge 0$，令 $p_n\\in\\mathbb{Q}[x]$ 为次数至多为 $n$ 的唯一多项式，满足 $p_n(1)=0$，且对每个满足 $2\\le k\\le n+1$ 的整数 $k$ 都有 $p_n(k)=1$。定义\n$$\na(n)=\\frac{4^n}{2}\\,p_n\\!\\left(n+\\frac12\\right).\n$$\n证明对每个整数 $n\\ge 3$，都有\n$$\nn\\,a(n) + 2(-2n+1)\\,a(n-1) + 16(-n+3)\\,a(n-2) + 32(2n-7)\\,a(n-3) = 0.\n$$",
+          "title": "Mathar 对 OEIS A394578 提出的三阶递推猜想",
+          "value": "该猜想为移动点插值数列指定了一条多项式系数递推。由此递推可推出该数列的普通生成级数具有 D-有限性。"
+        }
+      },
+      "source": {
+        "authors": [
+          "R. J. Mathar"
+        ],
+        "locator": "OEIS A394578, revision 36, second comment by R. J. Mathar dated June 30, 2026. The definition, Mathematica program and offset field specify the sequence.",
+        "path": "README.md",
+        "prior_credit": "R. J. Mathar proposed the recurrence. Clark Kimberling contributed the sequence and its interpolation definition.",
+        "revision": "2d35f27ae83e23dd32310c2635054fd100a8cfcc",
+        "sha256": "a07262d2a0aba09dd7e8227f9f23961311736604b0c65e5580d34b7c560073bd"
+      },
+      "state": "preparing",
+      "target_digest": "6ffb669274af1cf2a70491bed97bde8a0b0520f1ab1c3554060d198a6068e594"
+    }
+  }
 }
