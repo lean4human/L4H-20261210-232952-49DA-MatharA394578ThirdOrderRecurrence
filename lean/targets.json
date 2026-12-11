@@ -24,6 +24,30 @@
           "value": "该猜想为移动点插值数列指定了一条多项式系数递推。由此递推可推出该数列的普通生成级数具有 D-有限性。"
         }
       },
+      "review": {
+        "boundary_cases": "At zero both the interpolant and term are zero. At three the recurrence uses the terms at indices three, two, one and zero.",
+        "correspondence": {
+          "conclusion": "For every admissible index the four terms with Mathar's respective coefficients sum to zero. The target states this positive recurrence equality.",
+          "correspondence": "Adding one to the finite natural index range gives the rational interpolation nodes. The value branch, rational evaluation and scaling define the source sequence. The guard and four terms implement the printed recurrence on its natural domain.",
+          "definitions": "At each nonnegative index the rational interpolant takes value zero at node one and value one at each subsequent integer node through the index plus one. Its evaluation at the index plus one half is scaled by the corresponding power of four divided by two.",
+          "hypotheses": "The sequence begins at zero. Requiring the current term and all three preceding terms to be defined yields the lower bound of three for the recurrence.",
+          "reviewer": "site-review-YSQkt3sC9nIbcGwc8mK52gJSIzwpNKFrEts5JLxRKys",
+          "scope": "The target covers the explicit recurrence in Mathar's second comment and thereby the associated D-finiteness assertion. The first OEIS comment gives an independent adjacent-ratio conjecture with its own Lean4Human problem.",
+          "source_statement": "In the second comment of OEIS A394578 revision 36, R. J. Mathar conjectures a specific third-order polynomial-coefficient recurrence for the entry's sequence."
+        },
+        "dependencies": "The target imports Mathlib for finite-set interpolation and polynomial evaluation. The definition and identity are stated directly in the target.",
+        "domains": "Interpolation orders, finite node indices and sequence arguments are natural numbers. Interpolants have rational coefficients, and the evaluation, sequence values and recurrence coefficients are rational.",
+        "evidence": {
+          "audit_sha256": "486ce9e2211ab06bea09998dd60c482c372b52f4a9f48b79c82ef9938016d0ff",
+          "owner_pull_request": 1,
+          "proposal_sha256": "8bd3d406d5b472faf9fbef6434e67b6f81fa074b4e68f9d4cc2069d6d12e332e"
+        },
+        "nonvacuity": "The grid exists for every order, and the guard holds at three and every greater natural index. The current coefficient is nonzero throughout this range.",
+        "preparer": "site-publication-2d35f27ae83e23dd32310c2635054fd100a8cfcc",
+        "reviewer": "site-review-YSQkt3sC9nIbcGwc8mK52gJSIzwpNKFrEts5JLxRKys",
+        "source_sha256": "a07262d2a0aba09dd7e8227f9f23961311736604b0c65e5580d34b7c560073bd",
+        "target_digest": "6ffb669274af1cf2a70491bed97bde8a0b0520f1ab1c3554060d198a6068e594"
+      },
       "source": {
         "authors": [
           "R. J. Mathar"
@@ -34,7 +58,7 @@
         "revision": "2d35f27ae83e23dd32310c2635054fd100a8cfcc",
         "sha256": "a07262d2a0aba09dd7e8227f9f23961311736604b0c65e5580d34b7c560073bd"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "6ffb669274af1cf2a70491bed97bde8a0b0520f1ab1c3554060d198a6068e594"
     }
   }

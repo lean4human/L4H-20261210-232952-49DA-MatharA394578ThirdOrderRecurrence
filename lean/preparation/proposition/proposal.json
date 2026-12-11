@@ -1,0 +1,93 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For each integer $n\\ge 0$, let $p_n\\in\\mathbb{Q}[x]$ be the unique polynomial of degree at most $n$ with $p_n(1)=0$ and $p_n(k)=1$ for every integer $k$ with $2\\le k\\le n+1$. Define",
+      "id": "rational-interpolant",
+      "lean_fragment": "  let p (n : ℕ) :=\n    Lagrange.interpolate (Finset.range (n + 1)) (fun i : ℕ => (i : ℚ) + 1)\n      (fun i => if i = 0 then 0 else 1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "a(n)=\\frac{4^n}{2}\\,p_n\\!\\left(n+\\frac12\\right).",
+      "id": "evaluation-and-scaling",
+      "lean_fragment": "  let a (n : ℕ) : ℚ :=\n    (4 ^ n / 2) * (p n).eval ((n : ℚ) + 1 / 2)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The sequence is indexed from zero. The source leaves the starting index implicit. Three is the first index at which all four terms of the displayed recurrence are defined.",
+      "id": "index-range",
+      "lean_fragment": "  ∀ n : ℕ, 3 ≤ n →\n    (n : ℚ) * a n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "n\\,a(n) + 2(-2n+1)\\,a(n-1) + 16(-n+3)\\,a(n-2) + 32(2n-7)\\,a(n-3) = 0.",
+      "id": "recurrence-identity",
+      "lean_fragment": "    (n : ℚ) * a n\n      + 2 * (-2 * (n : ℚ) + 1) * a (n - 1)\n      + 16 * (-(n : ℚ) + 3) * a (n - 2)\n      + 32 * (2 * (n : ℚ) - 7) * a (n - 3) = 0",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-2d35f27ae83e23dd32310c2635054fd100a8cfcc",
+  "reading": {
+    "en": {
+      "contribution": "The target uses the original rational interpolant and normalization, then states the four-term identity at every index where all three preceding terms exist. This concrete recurrence would imply D-finiteness of the ordinary generating series.",
+      "credit": "R. J. Mathar proposed the recurrence in the second comment on OEIS entry A394578 on June 30, 2026. The entry credits Clark Kimberling with the sequence and its interpolation definition on June 20, 2026.",
+      "motivation": "The interpolation degree and evaluation point both move with the sequence index. Mathar conjectures a specific third-order recurrence with polynomial coefficients for the resulting sequence.",
+      "statement": "For each integer $n\\ge 0$, let $p_n\\in\\mathbb{Q}[x]$ be the unique polynomial of degree at most $n$ with $p_n(1)=0$ and $p_n(k)=1$ for every integer $k$ with $2\\le k\\le n+1$. Define\n$$\na(n)=\\frac{4^n}{2}\\,p_n\\!\\left(n+\\frac12\\right).\n$$\nProve that for every integer $n\\ge 3$,\n$$\nn\\,a(n) + 2(-2n+1)\\,a(n-1) + 16(-n+3)\\,a(n-2) + 32(2n-7)\\,a(n-3) = 0.\n$$",
+      "title": "Mathar’s third-order recurrence conjecture for OEIS A394578"
+    },
+    "zh": {
+      "contribution": "目标沿用原文的有理数插值和归一化方式，并要求在三个前项均有定义的每个下标成立四项递推。该具体递推可以推出普通生成级数的 D-有限性。",
+      "credit": "R. J. Mathar 于 2026 年 6 月 30 日在 OEIS 条目 A394578 第二条评论中提出递推。条目于 2026 年 6 月 20 日将数列及其插值定义归于 Clark Kimberling。",
+      "motivation": "插值阶数和求值点都随数列下标变化。Mathar 猜想由此定义的数列满足一条给定的多项式系数三阶递推。",
+      "statement": "对每个整数 $n\\ge 0$，令 $p_n\\in\\mathbb{Q}[x]$ 为次数至多为 $n$ 的唯一多项式，满足 $p_n(1)=0$，且对每个满足 $2\\le k\\le n+1$ 的整数 $k$ 都有 $p_n(k)=1$。定义\n$$\na(n)=\\frac{4^n}{2}\\,p_n\\!\\left(n+\\frac12\\right).\n$$\n证明对每个整数 $n\\ge 3$，都有\n$$\nn\\,a(n) + 2(-2n+1)\\,a(n-1) + 16(-n+3)\\,a(n-2) + 32(2n-7)\\,a(n-3) = 0.\n$$",
+      "title": "Mathar 对 OEIS A394578 提出的三阶递推猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-232952-49DA-MatharA394578ThirdOrderRecurrence",
+  "review_scope": {
+    "boundary_cases": "At zero both the interpolant and term are zero. At three the recurrence uses the terms at indices three, two, one and zero.",
+    "correspondence": {
+      "conclusion": "For every admissible index the four terms with Mathar's respective coefficients sum to zero. The target states this positive recurrence equality.",
+      "correspondence": "Adding one to the finite natural index range gives the rational interpolation nodes. The value branch, rational evaluation and scaling define the source sequence. The guard and four terms implement the printed recurrence on its natural domain.",
+      "definitions": "At each nonnegative index the rational interpolant takes value zero at node one and value one at each subsequent integer node through the index plus one. Its evaluation at the index plus one half is scaled by the corresponding power of four divided by two.",
+      "hypotheses": "The sequence begins at zero. Requiring the current term and all three preceding terms to be defined yields the lower bound of three for the recurrence.",
+      "reviewer": "site-review-YSQkt3sC9nIbcGwc8mK52gJSIzwpNKFrEts5JLxRKys",
+      "scope": "The target covers the explicit recurrence in Mathar's second comment and thereby the associated D-finiteness assertion. The first OEIS comment gives an independent adjacent-ratio conjecture with its own Lean4Human problem.",
+      "source_statement": "In the second comment of OEIS A394578 revision 36, R. J. Mathar conjectures a specific third-order polynomial-coefficient recurrence for the entry's sequence."
+    },
+    "dependencies": "The target imports Mathlib for finite-set interpolation and polynomial evaluation. The definition and identity are stated directly in the target.",
+    "domains": "Interpolation orders, finite node indices and sequence arguments are natural numbers. Interpolants have rational coefficients, and the evaluation, sequence values and recurrence coefficients are rational.",
+    "nonvacuity": "The grid exists for every order, and the guard holds at three and every greater natural index. The current coefficient is nonzero throughout this range.",
+    "preparer": "site-publication-2d35f27ae83e23dd32310c2635054fd100a8cfcc",
+    "reviewer": "site-review-YSQkt3sC9nIbcGwc8mK52gJSIzwpNKFrEts5JLxRKys",
+    "source_sha256": "a07262d2a0aba09dd7e8227f9f23961311736604b0c65e5580d34b7c560073bd",
+    "target_digest": "6ffb669274af1cf2a70491bed97bde8a0b0520f1ab1c3554060d198a6068e594"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "R. J. Mathar"
+    ],
+    "locator": "OEIS A394578, revision 36, second comment by R. J. Mathar dated June 30, 2026. The definition, Mathematica program and offset field specify the sequence.",
+    "path": "README.md",
+    "prior_credit": "R. J. Mathar proposed the recurrence. Clark Kimberling contributed the sequence and its interpolation definition.",
+    "revision": "2d35f27ae83e23dd32310c2635054fd100a8cfcc",
+    "sha256": "a07262d2a0aba09dd7e8227f9f23961311736604b0c65e5580d34b7c560073bd"
+  },
+  "source_digest": "a07262d2a0aba09dd7e8227f9f23961311736604b0c65e5580d34b7c560073bd",
+  "sources": {
+    "README.md": {
+      "sha256": "a07262d2a0aba09dd7e8227f9f23961311736604b0c65e5580d34b7c560073bd"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  let p (n : ℕ) :=\n    Lagrange.interpolate (Finset.range (n + 1)) (fun i : ℕ => (i : ℚ) + 1)\n      (fun i => if i = 0 then 0 else 1)\n  let a (n : ℕ) : ℚ :=\n    (4 ^ n / 2) * (p n).eval ((n : ℚ) + 1 / 2)\n  ∀ n : ℕ, 3 ≤ n →\n    (n : ℚ) * a n\n      + 2 * (-2 * (n : ℚ) + 1) * a (n - 1)\n      + 16 * (-(n : ℚ) + 3) * a (n - 2)\n      + 32 * (2 * (n : ℚ) - 7) * a (n - 3) = 0\n",
+    "state": "preparing",
+    "target_digest": "6ffb669274af1cf2a70491bed97bde8a0b0520f1ab1c3554060d198a6068e594"
+  },
+  "target_id": "proposition"
+}
